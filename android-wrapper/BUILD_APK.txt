@@ -1,0 +1,14 @@
+BUILD APK
+
+Metodo consigliato — GitHub Actions
+1. Carica la root del progetto su GitHub.
+2. Apri Actions > Build Android APK > Run workflow.
+3. Scarica l'artefatto Streamers-Fighters-Android-APK dalla run completata.
+
+Metodo Android Studio
+1. Apri android-wrapper come progetto.
+2. Usa JDK 17 e installa Android SDK Platform 35.
+3. Esegui :app:assembleDebug.
+4. APK: app/build/outputs/apk/debug/app-debug.apk
+
+AGP 8.7.3 · Gradle 8.9 · Java 17 · minSdk 23 · targetSdk 35.

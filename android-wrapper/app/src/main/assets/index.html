@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0a1a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Streamers Fighters — Rubino vs GrenBaud</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+    <canvas id="game" width="480" height="270" aria-label="Arena del picchiaduro"></canvas>
+
+    <header class="hud" id="hud" aria-live="polite">
+      <div class="fighter-bar left">
+        <div class="fighter-label"><b id="p1-label">DAVID RUBINO</b><small>PLAYER 1</small></div>
+        <div class="bar health"><i id="p1-health"></i></div>
+        <div class="bar energy"><i id="p1-energy"></i></div>
+      </div>
+      <div class="match-clock"><small>ROUND 01</small><strong id="clock">99</strong><small id="status">READY</small></div>
+      <div class="fighter-bar right">
+        <div class="fighter-label"><b id="p2-label">GRENBAUD</b><small>CPU</small></div>
+        <div class="bar health"><i id="p2-health"></i></div>
+        <div class="bar energy"><i id="p2-energy"></i></div>
+      </div>
+    </header>
+
+    <section class="screen visible" id="menu">
+      <div class="panel menu-panel">
+        <div class="overline">ARCADE PIXEL FIGHTER · ANDROID</div>
+        <h1>STREAMERS<br><span>FIGHTERS</span></h1>
+        <p class="versus">DAVID RUBINO <em>VS</em> GRENBAUD</p>
+        <div class="select-grid">
+          <button class="fighter-choice selected" data-choice="david">
+            <img src="assets/sprites/david-rubino.png" alt="Sprite David Rubino">
+            <span><b>DAVID RUBINO</b><small>POWER · POTENZA</small></span><i>✓</i>
+          </button>
+          <button class="fighter-choice" data-choice="grenbaud">
+            <img src="assets/sprites/grenbaud.png" alt="Sprite GrenBaud">
+            <span><b>GRENBAUD</b><small>SPEED · VELOCITÀ</small></span><i>✓</i>
+          </button>
+        </div>
+        <button id="start" class="primary">GIOCA <span>▶</span></button>
+        <p class="footnote">1 giocatore contro CPU · Comandi touch · Schermo orizzontale</p>
+      </div>
+    </section>
+
+    <section class="screen" id="end-screen">
+      <div class="panel end-panel">
+        <div class="overline">FINE INCONTRO</div>
+        <h2 id="winner-title">K.O.</h2>
+        <p id="winner-subtitle">VITTORIA!</p>
+        <button id="rematch" class="primary">RIVINCITA ↻</button>
+        <button id="back-menu" class="secondary">CAMBIA LOTTATORE</button>
+      </div>
+    </section>
+
+    <div class="touch-controls" id="controls">
+      <div class="movement">
+        <button class="move-button" data-hold="left" aria-label="Muovi a sinistra">◀</button>
+        <button class="move-button" data-hold="right" aria-label="Muovi a destra">▶</button>
+        <button class="jump-button" data-action="jump" aria-label="Salta">⬆</button>
+      </div>
+      <div class="attacks">
+        <button class="control defend" data-hold="block"><strong>▣</strong><small>DIFESA</small></button>
+        <button class="control punch" data-action="punch"><strong>✊</strong><small>PUGNO</small></button>
+        <button class="control kick" data-action="kick"><strong>⚡</strong><small>CALCIO</small></button>
+        <button class="control special" data-action="special"><strong>✦</strong><small>SUPER</small></button>
+      </div>
+    </div>
+    <div id="toast" class="toast"></div>
+    <div class="rotate-hint">↻ Ruota il telefono in orizzontale</div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
